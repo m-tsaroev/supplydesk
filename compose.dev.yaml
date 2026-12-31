@@ -1,0 +1,21 @@
+name: supplydesk-dev
+
+services:
+  client:
+    image: node:22-alpine
+    working_dir: /app
+    init: true
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:${DEV_PORT:-3000}:3000"
+    volumes:
+      - ./client:/app
+      - dev_node_modules:/app/node_modules
+      - dev_next:/app/.next
+    command: sh -c 'npm ci && npm run dev -- --hostname 0.0.0.0'
+
+volumes:
+  dev_node_modules:
+  dev_next:
