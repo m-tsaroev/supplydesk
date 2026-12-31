@@ -21,6 +21,7 @@ jobs:
         working-directory: client
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      CLIENT_IMAGE: ghcr.io/m-tsaroev/supplydesk:${{ github.sha }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -57,5 +58,8 @@ jobs:
           docker compose config --quiet
           docker compose -f compose.dev.yaml config --quiet
           bash -n infra/deploy.sh
+          bash -n infra/server-release.sh
+          sh -n infra/nginx/reload.sh
+          python3 -m unittest discover -s tests -v
           sh -n infra/nginx/start.sh
           sh -n infra/certbot/renew.sh

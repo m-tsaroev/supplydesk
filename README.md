@@ -1,20 +1,14 @@
 # SupplyDesk
 
-Основа прототипа кабинета покупателя. Сейчас реализована только стартовая
-страница: заявки, статусы, учебные данные и скачивание счёта добавим следующим этапом.
+Основа кабинета покупателя: Next.js App Router, React, TypeScript, CSS Modules,
+Framer Motion и Prettier. Next.js даёт маршрутизацию и production-сборку,
+TypeScript — проверку типов, CSS Modules — изоляцию стилей. Пользовательский
+интерфейс пока ограничен стартовой страницей, данные задания не импортированы.
+Бэкенд не реализован. При разработке использован AI (Codex).
 
-## Стек
+## Локальная разработка
 
-- Next.js (App Router) и React — интерфейс приложения.
-- TypeScript — типизация данных заявок и компонентов.
-- Обычный CSS и CSS Modules — глобальные стили и изолированные стили компонентов, без Tailwind.
-- Prettier — единое форматирование (`npm run format` для применения).
-- Framer Motion — установлен для будущих анимаций, пока не используется.
-- Docker Compose и Nginx — контейнеризация приложения и единая точка входа.
-
-## Локальный запуск
-
-Нужен Node.js 22 и npm.
+Node.js 22:
 
 ```sh
 cd client
@@ -22,210 +16,238 @@ npm ci
 npm run dev
 ```
 
-Открыть http://localhost:3000.
-
-```sh
-npm run lint
-npm run format:check
-npx tsc --noEmit
-npm run build
-npm start
-```
-
-## Структура
-
-```text
-client/                 Next.js и Dockerfile
-infra/nginx/            HTTP/HTTPS и перезагрузка сертификатов
-infra/certbot/          цикл продления сертификатов
-.github/workflows/      CI для main и deploy после успешного CI
-compose.yaml            production: client, nginx, certbot
-compose.dev.yaml        разработка: Next.js с горячим обновлением
-.env.example            параметры Compose
-```
-
-## Разработка в Docker
-
-Нужны Docker Engine и Docker Compose v2. Конфигурации независимые: dev запускается
-явно с `-f`, объединять её с production-файлом не нужно.
+Проверки: `npm run format:check`, `npm run lint`, `npx next typegen`,
+`npx tsc --noEmit`, `npm run build`. Форматирование: `npm run format`.
+Либо из корня через Docker с горячим обновлением, без Nginx и Certbot:
 
 ```sh
 docker compose -f compose.dev.yaml up
-```
-
-Открыть http://localhost:3000. Исходники подключены через bind mount,
-`node_modules` и `.next` хранятся в отдельных dev-томах.
-При изменении зависимостей перезапустить сервис — `npm ci` выполняется при запуске.
-Nginx и Certbot в dev отсутствуют.
-
-```sh
+# http://localhost:3000
 docker compose -f compose.dev.yaml down
 ```
 
-## Production на виртуальной машине
-
-1. Установить Docker Engine и Compose v2, склонировать репозиторий.
-2. Направить DNS `supply.tsaroev.ru` на публичный IP VM. Если есть AAAA-запись,
-   она также должна вести на эту VM, иначе удалить её.
-3. Открыть входящие TCP-порты 80 и 443.
-4. Подготовить окружение и запустить клиент с Nginx:
+Локальная проверка production Dockerfile по-прежнему возможна:
 
 ```sh
-cp .env.example .env
-# Заполнить CERTBOT_EMAIL в .env настоящим адресом.
-docker compose up -d --build client nginx
+docker buildx build --load -t supplydesk:local ./client
+CLIENT_IMAGE=supplydesk:local docker compose up -d --no-build
+# После проверки, без удаления TLS-томов:
+CLIENT_IMAGE=supplydesk:local docker compose down
 ```
 
-До первого выпуска сертификата Nginx обслуживает ACME challenge по HTTP,
-а остальные запросы получают 503. Отсутствие сертификата не мешает старту Nginx.
+Production Compose требует явного `CLIENT_IMAGE`; не содержит `build`.
+Не запускать локальные production-контейнеры на VM параллельно с существующим проектом.
 
-Выпустить сертификат (указание `--agree-tos` означает принятие условий Let's Encrypt):
+## CI/CD
 
-```sh
-# При повторном ручном выпуске остановить фоновое продление, чтобы избежать блокировки.
-docker compose stop certbot
-docker compose run --rm --no-deps --entrypoint /bin/sh certbot -c \
-  'certbot certonly --webroot -w /var/www/certbot --cert-name supply.tsaroev.ru -d supply.tsaroev.ru --email "${CERTBOT_EMAIL:?Set CERTBOT_EMAIL in .env}" --agree-tos --non-interactive'
-docker compose up -d certbot
-```
+1. `ci.yaml`: только push в `main`, включая merge. Существующие проверки
+   форматирования, ESLint, типов, production-сборки и Compose сохранены;
+   дополнительно проверяются release-скрипты и сценарии выпуска/отката.
+2. `deploy.yaml`: только завершение успешного CI для push в `main` этого репозитория.
+   Нет `workflow_dispatch`, расписания или запуска по PR/другим веткам.
+3. Job `image` проверяет актуальность SHA, затем Buildx собирает production Dockerfile
+   на GitHub-hosted runner для `linux/amd64` и `linux/arm64` (QEMU).
+   Слои кэшируются в GitHub Actions. Публикация:
+   `ghcr.io/m-tsaroev/supplydesk:<полный-40-символьный-SHA>`.
+   `latest` не используется; тег относится к проверенному коммиту.
+4. Только job публикации получает `packages: write`; остальные jobs и CI —
+   `contents: read`. Авторизация GHCR через временный `GITHUB_TOKEN`.
+   PAT, registry token на VM, `id-token: write` не нужны.
+5. Job `deploy` повторно проверяет HEAD `main` после сборки и перед SSH.
+   Если коммит устарел, VM не обновляется. Выпуски в GitHub сериализованы
+   `deploy-production`, активный выпуск не отменяется новым push.
+6. На VM во временный `.incoming.*` передаются только `compose.yaml`,
+   `infra/nginx/*`, `infra/certbot/*`, `infra/server-release.sh`.
+   Исходники `client`, зависимости и `.env` не передаются. Старые исходники
+   от прежнего rsync-деплоя не удаляются, но больше не используются.
+7. Серверный `flock` сериализует применение конфигурации, pull и ручной откат.
+   Сначала загружается клиентский образ. Образы Nginx/Certbot скачиваются только
+   при отсутствии локально (`pull --policy missing`). Ошибка pull не меняет
+   работающие контейнеры и конфигурацию.
+8. Клиент запускается с `--no-build --pull never --wait`, проверка готовности — HTTP
+   внутри контейнера, ожидание до 180 секунд. Затем запускаются существующие
+   Nginx/Certbot без каскадного пересоздания зависимостей. Если настройки Compose
+   не менялись, их контейнеры сохраняются. Изменение startup-скрипта требует
+   только целевого restart. Nginx получает graceful reload конфигурации и DNS
+   upstream, чтобы не обращаться к прежнему IP клиента.
+9. После успеха в `.deploy/current-image` записывается образ, предыдущий успешный —
+   в `.deploy/previous-image`. При неудаче после переключения клиента скрипт
+   выводит этап, `compose ps` и хвост логов и пытается вернуть последний успешный
+   образ. На первом выпуске записанной предыдущей версии ещё нет.
 
-Certbot получает `CERTBOT_EMAIL` из `.env` через окружение Compose-сервиса.
-В течение минуты Nginx обнаружит сертификат, включит 443 и перенаправление HTTP
-на https://supply.tsaroev.ru. Проверить логи:
+`compose.yaml` сохраняет имя проекта `supplydesk` и прежние тома
+`supplydesk_certificates`, `supplydesk_acme_webroot`. Серверный `.env` не изменяется.
+Не менять `COMPOSE_PROJECT_NAME`, имя проекта или имена volumes при миграции.
+Не использовать `down -v`, `volume prune` и не удалять `.deploy`.
+Compose up не обеспечивает zero-downtime: при замене клиента возможен короткий перерыв.
+Health check подтверждает готовность клиента; публичные DNS, firewall и HTTPS
+нужно дополнительно проверить командой `curl` ниже.
 
-```sh
-docker compose ps
-docker compose logs --tail=100 nginx certbot
-```
+## Что вручную настроить на GitHub
 
-Certbot проверяет необходимость продления каждые 12 часов.
-Nginx раз в минуту проверяет изменение сертификата и ключа и применяет их
-через `nginx -t` и graceful reload. Docker socket контейнерам не передаётся.
-Сертификаты и ACME webroot хранятся в именованных томах;
-Nginx подключает их только для чтения. Не удалять том `certificates` при обновлении.
-
-Проверка продления через тестовую среду Let's Encrypt:
-
-```sh
-docker compose stop certbot
-docker compose run --rm --no-deps --entrypoint certbot certbot renew --dry-run
-docker compose up -d certbot
-```
-
-Next.js собирается в standalone-образ и работает от непривилегированного пользователя.
-На хост опубликованы только порты Nginx. После обновления исходников:
-
-```sh
-docker compose up -d --build
-docker compose logs --tail=100 client nginx certbot
-```
-
-Обновление образов Nginx и Certbot выполняется явно:
-
-```sh
-docker compose pull nginx certbot
-docker compose up -d
-```
-
-Остановка без удаления сертификатов:
-
-```sh
-docker compose down
-```
-
-Публичное демо ещё не развёрнуто. Выпуск и продление сертификатов требуют
-доступного домена и портов на VM; локально они не выполнялись.
-CI/CD настроен в `.github/workflows/`; перед первым запуском заполнить настройки ниже.
-Режим webroot выбран согласно [документации Certbot](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot).
-
-## GitHub Actions
-
-`ci.yaml` запускается только на `push` в `main`: прямой коммит или результат merge.
-Проверяет форматирование, ESLint, TypeScript, production-сборку, Compose и синтаксис
-shell-скриптов. PR и изменения в остальных ветках не запускают CI.
-
-`deploy.yaml` слушает завершение workflow `CI` и допускает deploy только после
-успешного CI, запущенного push-событием в `main` этого репозитория.
-При failed/cancelled CI job деплоя пропускается. Ручных и плановых триггеров нет.
-Используется именно SHA, который проверил CI. Устаревший SHA пропускается, если
-в `main` уже появился новый коммит; деплои выполняются последовательно.
-Связка `workflow_run` описана в [документации GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
-
-В GitHub создать environment `production` и добавить в него secrets
-(можно также использовать repository secrets):
+- Default branch — `main`; оба workflow должны находиться в ней.
+- Actions должны быть разрешены политикой репозитория/организации, включая Docker actions
+  и запись packages через `GITHUB_TOKEN`.
+- Сохранить environment `production` и прежние secrets (repository или environment):
 
 | Secret | Значение |
 | --- | --- |
-| `DEPLOY_HOST` | Публичный IPv4 или DNS-имя VM |
-| `DEPLOY_USER` | SSH-пользователь с доступом к Docker и каталогу приложения |
-| `DEPLOY_SSH_KEY` | Приватный SSH-ключ без парольной фразы для автоматического деплоя |
-| `DEPLOY_KNOWN_HOSTS` | Проверенная запись SSH host key сервера в формате known_hosts |
+| `DEPLOY_HOST` | Только IPv4 или DNS-имя VM, без URL/порта/пробелов |
+| `DEPLOY_USER` | SSH-пользователь |
+| `DEPLOY_SSH_KEY` | Приватный ключ без парольной фразы; публичный ключ в authorized_keys VM |
+| `DEPLOY_KNOWN_HOSTS` | Проверенная через доверенный доступ запись host key; для другого порта `[host]:port` |
 
-Публичную часть SSH-ключа добавить в `authorized_keys` пользователя на VM.
-Host key сверить через доверенный доступ к VM; workflow не отключает проверку
-подлинности SSH-сервера. Для нестандартного порта запись known_hosts должна
-использовать формат `[host]:port`.
+Variables необязательны: `DEPLOY_PORT` (по умолчанию `22`), `DEPLOY_PATH`
+(по умолчанию `/opt/supplydesk`, выделенный абсолютный каталог, без пробелов).
 
-Environment/repository variables:
+**Первый GHCR package создаётся private даже в публичном репозитории.**
+После первой публикации открыть профиль GitHub → Packages → `supplydesk` →
+Package settings → Change visibility → Public. При необходимости в Manage Actions
+access дать этому репозиторию Write. Если первый deploy уже упал с denied,
+после смены видимости сделать Re-run failed jobs. Это повтор проверенного выпуска,
+нового независимого триггера deploy нет. Если `main` уже изменился, старый выпуск
+будет пропущен — использовать новый успешный CI.
 
-| Variable | По умолчанию |
-| --- | --- |
-| `DEPLOY_PORT` | `22` |
-| `DEPLOY_PATH` | `/opt/supplydesk` |
+Проверить анонимную загрузку без добавления токена на VM:
 
-На VM нужны Bash, rsync, Docker и Compose v2. Заранее создать выделенный каталог
-`DEPLOY_PATH`, передать его пользователю деплоя и положить в него `.env`
-по образцу `.env.example`. Путь должен быть абсолютным, минимум с двумя сегментами,
-без пробелов, например `/opt/supplydesk` или `/home/deploy/supplydesk`.
+```sh
+# SHA скопировать из успешного job image (не произвольный HEAD main).
+IMAGE_SHA=REPLACE_WITH_PUBLISHED_40_CHARACTER_SHA
+anonymous_config=$(mktemp -d)
+docker --config "$anonymous_config" pull "ghcr.io/m-tsaroev/supplydesk:$IMAGE_SHA"
+rm -rf "$anonymous_config"
+```
 
-Deploy синхронизирует исходники через rsync, удаляя устаревшие файлы в этом каталоге;
-`.env`, `.env.*` (кроме шаблона), `.git`, зависимости и служебные каталоги исключены.
-Хранить в нём только файлы проекта. Сертификаты остаются в Docker volumes.
-Затем выполняется сборка на VM и `docker compose up` с ожиданием готовности клиента,
-пересозданием контейнеров для применения конфигов и проверкой `nginx -t`.
-Первичный выпуск сертификата выполняется отдельно по инструкции выше.
-Автоматического отката при неудачном деплое пока нет.
+Публичность образа допустима для этого учебного проекта: в него не включаются
+серверный `.env` и SSH secrets. Не добавлять секреты в Dockerfile/build args или
+`NEXT_PUBLIC_*`. Не удалять SHA-теги текущего и предыдущего выпусков из GHCR.
+Режим доступа и публикации описаны в [документации GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
 
-Workflow-файлы должны попасть в default branch; для этой схемы установить `main`
-как default branch. До настройки secrets успешный CI завершится попыткой deploy,
-которая явно сообщит об отсутствующих настройках. Workflows здесь подготовлены,
-на GitHub и VM из локальной среды ещё не запускались.
+## Подготовка VM: Ubuntu 24.04 LTS
 
-## Если deploy завершился с exit code 1
+На существующей VM с Docker переустанавливать его не нужно. Проверить под
+`DEPLOY_USER`: `docker info`, `docker compose version`, `rsync --version`, `flock --version`.
+Нужен современный Docker Compose v2 с `--wait`, `--no-build`, `pull --policy missing`.
 
-Скрипт `infra/deploy.sh` печатает текущий этап и отдельное сообщение о том,
-какая предварительная проверка не прошла. Значения SSH secrets не выводятся.
+Для новой VM установка из [официального apt-репозитория Docker](https://docs.docker.com/engine/install/ubuntu/):
 
-Для первого запуска на VM должны существовать каталог `DEPLOY_PATH` и файл
-`.env` в нём. Например, войдя по SSH именно под пользователем `DEPLOY_USER`:
+```sh
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl rsync util-linux nano
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+. /etc/os-release
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$(id -un)"
+```
+
+Переподключиться по SSH для применения группы. Проверить `docker info` без sudo.
+Далее под `DEPLOY_USER` (путь заменить, если задан другой `DEPLOY_PATH`):
 
 ```sh
 sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/supplydesk
-# Создать .env по .env.example, указав свой CERTBOT_EMAIL.
-nano /opt/supplydesk/.env
-chmod 600 /opt/supplydesk/.env
+cd /opt/supplydesk
+# Только если .env ещё отсутствует. Существующий файл не заменять!
+if [ ! -e .env ]; then
+  (umask 077; printf 'HTTP_PORT=80\nHTTPS_PORT=443\nCERTBOT_EMAIL=\n' > .env)
+fi
+nano .env
+# Заполнить CERTBOT_EMAIL настоящим адресом, сохранить другие текущие настройки.
+chmod 600 .env
 ```
 
-Если проект на VM находится в другом каталоге, вместо создания нового каталога
-установить GitHub variable `DEPLOY_PATH` равным существующему выделенному каталогу
-проекта. На сервере также нужны `rsync`, Compose v2 и доступ SSH-пользователя
-к работающему Docker daemon. Проверить под тем же пользователем:
+Клонировать исходный код на VM теперь не требуется. Публичный ключ для deploy
+добавить в `~/.ssh/authorized_keys`, host key сверить и сохранить в GitHub secret.
+В Yandex Cloud Security Group и firewall ОС открыть входящие TCP 80/443 и SSH-порт.
+DNS A `supply.tsaroev.ru` должен вести на публичный IP VM; AAAA оставлять только
+при настроенном IPv6 на этой VM. Затем push в `main` запускает CI → image → deploy.
+На первом запуске выполнить ручную смену видимости GHCR package, описанную выше.
+
+Для существующей установки сохраняются прежний `.env`, каталог и volumes.
+Первая миграция может обновить конфигурацию Nginx, но сертификаты не выпускаются заново.
+
+## Первичный TLS: только если сертификата ещё нет
+
+Deploy поднимает Nginx даже без сертификата: HTTP challenge доступен,
+остальные HTTP-запросы возвращают 503 до первичного выпуска. Фоновый Certbot
+продлевает существующие сертификаты, но не делает первый выпуск.
+После первого успешного deploy на VM:
 
 ```sh
-command -v rsync
-docker compose version
-docker info
+cd /opt/supplydesk
+export CLIENT_IMAGE=$(cat .deploy/current-image)
+docker compose stop certbot
+docker compose run --rm --no-deps --entrypoint /bin/sh certbot -c \
+  'certbot certonly --webroot -w /var/www/certbot --cert-name supply.tsaroev.ru -d supply.tsaroev.ru --email "${CERTBOT_EMAIL:?Set CERTBOT_EMAIL in .env}" --agree-tos --non-interactive'
+docker compose exec -T nginx sh /config/reload.sh
+docker compose up -d --no-deps --no-build certbot
+curl --fail --show-error --retry 5 --retry-delay 3 https://supply.tsaroev.ru/
 ```
 
-В `DEPLOY_HOST` указывать только IP или DNS-имя, без `https://`, порта, пути
-и пробелов. В `DEPLOY_USER` — только имя SSH-пользователя.
+`--agree-tos` означает принятие условий Let's Encrypt. Если выпуск неудачен,
+проверить DNS, порт 80 и логи Certbot. Продление выполняется каждые 12 часов;
+Nginx обнаруживает изменившиеся сертификаты в течение минуты.
+TLS volumes подключены к Nginx только для чтения. Docker socket не пробрасывается.
 
-## Ограничения
+## Откат и диагностика
 
-Это начальная структура, не готовое выполнение тестового задания.
-Пользовательские сценарии пока не реализованы. Конфигурация HTTPS подготовлена;
-реальные сертификаты ещё не выпущены.
-Учебные материалы пока не импортированы. Git не инициализировался инструментами
-создания проекта, remote и публикация не настраивались.
+Откат на предыдущий успешный SHA под тем же SSH-пользователем:
 
-При подготовке структуры, конфигурации и стартовой страницы использован AI (Codex).
+```sh
+cd /opt/supplydesk
+bash infra/server-release.sh rollback "$PWD"
+```
+
+Либо на конкретный ранее опубликованный образ:
+
+```sh
+cd /opt/supplydesk
+IMAGE_SHA=REPLACE_WITH_PUBLISHED_40_CHARACTER_SHA
+bash infra/server-release.sh rollback "$PWD" "ghcr.io/m-tsaroev/supplydesk:$IMAGE_SHA"
+```
+
+Откат также выполняет pull, health check, reload Nginx и обновляет историю.
+Возвращается клиентский образ; инфраструктура и `.env` остаются текущими.
+Первый выпуск после миграции не имеет GHCR-предшественника для автоматического
+отката. Не запускать повтор старого workflow ради rollback: защита актуальности его пропустит.
+Пока выполняется rollback, автоматический deploy ждёт серверный lock до пяти минут.
+
+```sh
+cd /opt/supplydesk
+export CLIENT_IMAGE=$(cat .deploy/current-image)
+docker compose ps
+docker compose logs --tail=100 client nginx certbot
+curl --fail --show-error https://supply.tsaroev.ru/
+```
+
+`denied` при pull обычно означает private package или неправильный путь/SHA.
+`unhealthy` — смотреть логи клиента. `503 HTTPS is being configured` — нужен
+первый сертификат. `502` — проверить клиент и выполнить `reload.sh` для Nginx.
+Скрипт печатает этап отказа без вывода SSH secrets. Неудачные `.incoming.*`
+сохраняются для диагностики; после окончания всех выпусков их можно удалить вручную.
+Обновление самих Nginx/Certbot выполняется отдельно, в согласованное окно:
+
+```sh
+export CLIENT_IMAGE=$(cat .deploy/current-image)
+docker compose pull nginx certbot
+docker compose up -d --no-deps --no-build nginx certbot
+```
+
+## Проверка инфраструктурных изменений
+
+```sh
+python3 -m unittest discover -s tests -v
+bash -n infra/deploy.sh
+bash -n infra/server-release.sh
+sh -n infra/nginx/reload.sh
+CLIENT_IMAGE=ghcr.io/m-tsaroev/supplydesk:0000000000000000000000000000000000000000 docker compose config --quiet
+docker compose -f compose.dev.yaml config --quiet
+```
+
+Тесты с подменёнными Docker/rsync проверяют сохранность `.env`, историю SHA,
+отказ pull до обновления конфигурации, возврат после unhealthy, ручной откат и lock.
+Они не заменяют реальный запуск GitHub Actions и проверку доступа к GHCR/VM.

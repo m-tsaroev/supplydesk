@@ -27,6 +27,9 @@ trap 'status=$?; printf "::error::Deploy failed during %s (exit code %s). See th
 [[ "$DEPLOY_PATH" =~ ^/([a-zA-Z0-9_-]+/)+[a-zA-Z0-9_-]+$ ]] ||
   fail "DEPLOY_PATH must be a dedicated absolute path such as /opt/supplydesk, without spaces or a trailing slash."
 
+[[ "${CLIENT_IMAGE:-}" =~ ^ghcr\.io/[a-z0-9._/-]+:[a-f0-9]{40}$ ]] ||
+  fail "CLIENT_IMAGE must be a GHCR image tagged with the full verified commit SHA."
+
 stage="SSH setup"
 
 ssh_dir=$(mktemp -d)
@@ -65,6 +68,8 @@ deploy_path=$1
   fail "Missing .env in DEPLOY_PATH on the VM. Create it from .env.example and set CERTBOT_EMAIL. CI never uploads .env."
 [ -r "$deploy_path/.env" ] ||
   fail "The SSH user cannot read the server-side .env file. Fix its ownership or permissions."
+command -v flock >/dev/null ||
+  fail "flock is not installed on the VM. Install util-linux."
 command -v rsync >/dev/null ||
   fail "rsync is not installed on the VM. Install it before deploying."
 command -v docker >/dev/null ||
@@ -76,24 +81,20 @@ docker info >/dev/null ||
 echo "Server prerequisites passed."
 PREFLIGHT
 
-stage="source synchronization"
-echo "Synchronizing the verified source code..."
-
+stage="infrastructure upload"
+echo "Uploading Compose, Nginx, Certbot and release scripts only..."
+incoming=$(ssh "${ssh_options[@]}" "$destination" "mktemp -d '$DEPLOY_PATH/.incoming.XXXXXXXX'")
+[[ "$incoming" == "$DEPLOY_PATH"/.incoming.* ]] || fail "Invalid server staging path."
+# An isolated upload prevents partial updates to active bind-mounted configuration.
+staging=$(mktemp -d)
+trap 'rm -rf "$ssh_dir" "$staging"' EXIT
+cp compose.yaml "$staging/"
+mkdir -p "$staging/infra"
+cp -R infra/nginx infra/certbot "$staging/infra/"
+cp infra/server-release.sh "$staging/infra/"
 printf -v rsync_ssh '%q ' ssh "${ssh_options[@]}"
-rsync -az --delete \
-  --exclude='.git/' \
-  --include='.env.example' --exclude='.env' --exclude='.env.*' \
-  --exclude='node_modules/' --exclude='.next/' \
-  --exclude='.agents/' --exclude='.aws/' --exclude='.codex/' \
-  -e "$rsync_ssh" ./ "$destination:$DEPLOY_PATH/"
+rsync -az -e "$rsync_ssh" "$staging/" "$destination:$incoming/"
 
-stage="remote Docker build and startup"
-echo "Building and starting production containers..."
-ssh "${ssh_options[@]}" "$destination" "bash -s -- '$DEPLOY_PATH'" <<'REMOTE'
-set -euo pipefail
-cd "$1"
-docker compose config --quiet
-docker compose up -d --build --force-recreate --wait --wait-timeout 180
-docker compose exec -T nginx nginx -t
-docker compose ps
-REMOTE
+stage="pull and release on VM"
+ssh "${ssh_options[@]}" "$destination" \
+  "bash '$incoming/infra/server-release.sh' deploy '$DEPLOY_PATH' '$CLIENT_IMAGE' '$incoming'"

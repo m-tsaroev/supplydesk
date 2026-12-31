@@ -5,3 +5,6 @@ node_modules/
 .next/
 *.log
 .DS_Store
+.deploy/
+.incoming.*/
+__pycache__/
