@@ -1,5 +1,5 @@
 .header {
-  background: white;
+  background: var(--card);
   border-bottom: 1px solid var(--border);
 }
 .row,
@@ -10,15 +10,15 @@
   align-items: center;
 }
 .row {
-  height: 74px;
+  height: 68px;
 }
 .brand {
-  font-size: 23px;
-  font-weight: 750;
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: -0.05em;
-  gap: 10px;
+  gap: 8px;
   svg {
-    color: var(--primary);
+    color: var(--brand);
   }
 }
 .label,
@@ -34,16 +34,20 @@
 }
 .actions {
   margin-left: auto;
-  gap: 10px;
+  button svg {
+    width: 19px;
+    height: 19px;
+  }
+  gap: 8px;
 }
 .company {
   gap: 11px;
   strong {
-    font-weight: 550;
+    font-weight: 500;
   }
   span {
-    background: #e5edff;
-    color: #214ec5;
+    background: var(--muted);
+    color: var(--foreground);
     display: grid;
     place-items: center;
     border-radius: 50%;
