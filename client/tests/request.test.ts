@@ -10,15 +10,19 @@ import {
 import { useDesk } from '../src/features/demo/store'
 
 const state = useDesk.getState
+
 beforeEach(() => state().reset())
+
 test('source prices, totals and missing offer', () => {
 	const items = products(state().count)
+
 	assert.deepEqual(summarize(items), {
 		count: 9,
 		length: 10,
 		total: 13178600,
 		percent: 90
 	})
+
 	for (const p of filterProducts(items, 'matched'))
 		assert.equal(p.lineTotalKopecks, p.quantity * p.unitPriceKopecks!)
 	assert.deepEqual(
@@ -42,6 +46,7 @@ test('source prices, totals and missing offer', () => {
 		0
 	)
 })
+
 test('payment only with an available invoice and independent of stage', () => {
 	assert.ok(state().notices.some(n => n.id === 'invoice'))
 	state().togglePaid()
@@ -53,6 +58,7 @@ test('payment only with an available invoice and independent of stage', () => {
 	assert.equal(state().paid, false)
 	assert.equal(products(state().count)[0].supplierName, null)
 })
+
 test('demo timings, no duplicate events, partial order at finish', () => {
 	state().start()
 	for (let t = 0; t <= 25; t++) {
@@ -71,13 +77,16 @@ test('demo timings, no duplicate events, partial order at finish', () => {
 	assert.equal(state().count, 9)
 	assert.equal(state().notices.length, 6)
 })
+
 test('stop, restart, manual override and reset', () => {
 	state().start()
 	state().tick(9)
+
 	state().stop()
 	state().tick(24)
 	assert.equal(state().count, 4)
 	state().read()
+
 	state().start()
 	assert.equal(state().count, 0)
 	assert.equal(state().notices.length, 1)
@@ -85,10 +94,12 @@ test('stop, restart, manual override and reset', () => {
 	state().select(2)
 	state().tick(25)
 	assert.equal(state().stage, 2)
+
 	state().reset()
 	assert.equal(state().elapsed, null)
 	assert.equal(state().count, 9)
 })
+
 test('notifications stay read, new events lead the list and payment can be reversed', () => {
 	state().read('invoice')
 	state().select(2)
@@ -104,9 +115,11 @@ test('notifications stay read, new events lead the list and payment can be rever
 	)
 	assert.equal(state().stage, 2)
 })
+
 test('starting during playback does not reset the clock', () => {
 	state().start()
 	state().tick(8)
+
 	state().start()
 	assert.equal(state().elapsed, 8)
 })

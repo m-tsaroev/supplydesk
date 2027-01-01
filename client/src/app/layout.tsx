@@ -7,12 +7,18 @@ export const metadata: Metadata = {
 	description: 'Кабинет покупателя торговой компании'
 }
 
-export default function RootLayout({
-	children
-}: Readonly<{ children: React.ReactNode }>) {
+type RootLayoutProps = Readonly<{
+	children: React.ReactNode
+}>
+
+const RootLayout = (props: RootLayoutProps) => {
+	const { children } = props
+
 	return (
 		<html lang='ru'>
 			<body>{children}</body>
 		</html>
 	)
 }
+
+export default RootLayout

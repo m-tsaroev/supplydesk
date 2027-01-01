@@ -2,7 +2,13 @@ import { payer } from '@/entities/request/model'
 
 import s from './header.module.scss'
 
-export function Header({ children }: { children?: React.ReactNode }) {
+type HeaderProps = {
+	children?: React.ReactNode
+}
+
+export const Header = (props: HeaderProps) => {
+	const { children } = props
+
 	return (
 		<header className={s.header}>
 			<div className={'shell ' + s.row}>
@@ -17,6 +23,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
 					SupplyDesk
 				</div>
 				<span className={s.label}>Кабинет покупателя</span>
+
 				<div className={s.actions}>{children}</div>
 				<div className={s.company}>
 					<span aria-hidden>УП</span>

@@ -7,13 +7,14 @@ import { DemoControls } from '@/features/demo/demo-controls'
 import { DemoProvider } from '@/features/demo/demo-provider'
 import { NotificationCenter } from '@/features/demo/notification-center'
 
-export default function RequestPage() {
+const RequestPage = () => {
 	return (
 		<>
 			<Header>
 				<NotificationCenter />
 				<DemoControls />
 			</Header>
+
 			<main className='shell'>
 				<DemoProvider>
 					<Overview />
@@ -24,3 +25,5 @@ export default function RequestPage() {
 		</>
 	)
 }
+
+export default RequestPage
