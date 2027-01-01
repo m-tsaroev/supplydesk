@@ -1,4 +1,4 @@
-import { type Stage, available, itemCount } from '@/entities/request'
+import { type Stage, available, itemCount } from '@entities/request'
 
 export const duration = 25
 

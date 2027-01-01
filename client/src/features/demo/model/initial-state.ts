@@ -1,4 +1,4 @@
-import { available } from '@/entities/request'
+import { available } from '@entities/request'
 
 import { history } from './notifications'
 import type { State } from './store.types'

@@ -1,4 +1,4 @@
-import { payer } from '@/entities/request'
+import { payer } from '@entities/request'
 
 import type { HeaderProps } from './header.types'
 

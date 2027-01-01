@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import { available } from '@/entities/request'
+import { available } from '@entities/request'
 
 import { original } from './initial-state'
 import { duration, scenario } from './scenario'

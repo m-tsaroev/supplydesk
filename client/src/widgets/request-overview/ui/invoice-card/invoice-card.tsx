@@ -1,10 +1,10 @@
 import { Download, FileClock, Info } from 'lucide-react'
 
-import { useDesk } from '@/features/demo'
+import { useDesk } from '@features/demo'
 
-import { available, invoice, money } from '@/entities/request'
+import { available, invoice, money } from '@entities/request'
 
-import { Button } from '@/shared/ui/button'
+import { Button } from '@shared/ui/button'
 
 import type { InvoiceCardProps } from './invoice-card.types'
 

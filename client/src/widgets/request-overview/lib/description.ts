@@ -1,4 +1,4 @@
-import { type Stage, type Summary, available } from '@/entities/request'
+import { type Stage, type Summary, available } from '@entities/request'
 
 export function description(stage: Stage, summary: Summary) {
 	if (stage === 0)

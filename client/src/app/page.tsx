@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-import { requestNumber } from '@/entities/request'
+import { requestNumber } from '@entities/request'
 
 const Home = () => {
 	redirect('/requests/' + requestNumber)

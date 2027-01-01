@@ -1,4 +1,4 @@
-import type { EventId, Stage } from '@/entities/request'
+import type { EventId, Stage } from '@entities/request'
 
 export type Notice = { id: EventId; read: boolean; time: string }
 

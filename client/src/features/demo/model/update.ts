@@ -1,4 +1,4 @@
-import { available } from '@/entities/request'
+import { available } from '@entities/request'
 
 import { reconcileNotices } from './notifications'
 import type { State, StatePatch } from './store.types'

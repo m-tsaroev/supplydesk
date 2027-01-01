@@ -3,7 +3,7 @@
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { Bell, CheckCheck } from 'lucide-react'
 
-import { Button } from '@/shared/ui/button'
+import { Button } from '@shared/ui/button'
 
 import { useDesk } from '../../model/store'
 import { MenuPanel } from '../menu-panel/menu-panel'

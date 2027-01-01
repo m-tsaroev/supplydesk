@@ -1,6 +1,6 @@
 import { Play, RotateCcw, Square, Timer } from 'lucide-react'
 
-import { Button } from '@/shared/ui/button'
+import { Button } from '@shared/ui/button'
 
 import { usePlayback } from '../../lib/use-playback'
 import { duration } from '../../model/scenario'

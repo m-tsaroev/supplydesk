@@ -2,7 +2,7 @@
 
 import { SearchX } from 'lucide-react'
 
-import { type Filter, money } from '@/entities/request'
+import { type Filter, money } from '@entities/request'
 
 import { columns } from '../../config/columns'
 import { filters } from '../../config/filters'

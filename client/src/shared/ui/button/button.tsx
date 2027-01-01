@@ -1,6 +1,6 @@
 import { Slot } from '@radix-ui/react-slot'
 
-import { cn } from '@/shared/lib/cn'
+import { cn } from '@shared/lib/cn'
 
 import type { ButtonProps } from './button.types'
 import { buttonVariants } from './button.variants'

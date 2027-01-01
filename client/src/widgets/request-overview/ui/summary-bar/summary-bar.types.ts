@@ -1,4 +1,4 @@
-import type { Summary } from '@/entities/request'
+import type { Summary } from '@entities/request'
 
 export type SummaryBarProps = {
 	summary: Summary

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Check, Clock3, Info } from 'lucide-react'
 import { useState } from 'react'
 
-import { durations, stages } from '@/entities/request'
+import { durations, stages } from '@entities/request'
 
 import { explanations, icons } from '../../config/timeline'
 

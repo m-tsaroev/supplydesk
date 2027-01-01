@@ -1,4 +1,4 @@
-import { type EventId, type Stage, available } from '@/entities/request'
+import { type EventId, type Stage, available } from '@entities/request'
 
 import type { Notice, State } from './store.types'
 

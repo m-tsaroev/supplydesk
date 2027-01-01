@@ -1,6 +1,6 @@
-import { transition, useDesk } from '@/features/demo'
+import { transition, useDesk } from '@features/demo'
 
-import { products, summarize } from '@/entities/request'
+import { products, summarize } from '@entities/request'
 
 import { description } from './description'
 

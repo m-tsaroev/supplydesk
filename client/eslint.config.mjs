@@ -7,7 +7,7 @@ const layers = ['app', 'widgets', 'features', 'entities', 'shared']
 const sliceBoundaries = layers.map((layer, index) => {
 	const restrictedLayers = layers
 		.slice(0, layer === 'shared' ? index : index + 1)
-		.map(name => '@/' + name + '/**')
+		.map(name => '@' + name + '/**')
 
 	return {
 		files: ['src/' + layer + '/**/*.{ts,tsx}'],
@@ -23,10 +23,10 @@ const sliceBoundaries = layers.map((layer, index) => {
 						},
 						{
 							group: [
-								'@/widgets/*/*',
-								'@/features/*/*',
-								'@/entities/*/*',
-								'@/shared/ui/*/*'
+								'@widgets/*/*',
+								'@features/*/*',
+								'@entities/*/*',
+								'@shared/ui/*/*'
 							],
 							message:
 								'Импортируй из публичного index.ts слайса или UI-компонента.'

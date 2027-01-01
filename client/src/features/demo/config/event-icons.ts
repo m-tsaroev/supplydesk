@@ -7,7 +7,7 @@ import {
 	PackageCheck
 } from 'lucide-react'
 
-import type { EventId } from '@/entities/request'
+import type { EventId } from '@entities/request'
 
 export const eventIcons: Record<EventId, LucideIcon> = {
 	received: ClipboardList,

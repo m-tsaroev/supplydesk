@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { CircleCheck, Clock3, Truck } from 'lucide-react'
 
-import { money } from '@/entities/request'
+import { money } from '@entities/request'
 
 import { columns } from '../../config/columns'
 import { splitShippingEta } from '../../lib/shipping-eta'

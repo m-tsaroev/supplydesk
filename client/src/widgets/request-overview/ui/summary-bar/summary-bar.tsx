@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ChartPie, PackageCheck, Wallet } from 'lucide-react'
 
-import { money } from '@/entities/request'
+import { money } from '@entities/request'
 
 import type { SummaryBarProps } from './summary-bar.types'
 

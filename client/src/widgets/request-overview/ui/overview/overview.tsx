@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 
-import { requestNumber, stages } from '@/entities/request'
+import { requestNumber, stages } from '@entities/request'
 
 import { useOverview } from '../../lib/use-overview'
 import { InvoiceCard } from '../invoice-card/invoice-card'

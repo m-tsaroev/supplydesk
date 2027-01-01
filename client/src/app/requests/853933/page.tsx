@@ -1,9 +1,9 @@
-import { Header } from '@/widgets/header'
-import { PayerDetails } from '@/widgets/payer-details'
-import { ProductTable } from '@/widgets/product-table'
-import { Overview } from '@/widgets/request-overview'
+import { Header } from '@widgets/header'
+import { PayerDetails } from '@widgets/payer-details'
+import { ProductTable } from '@widgets/product-table'
+import { Overview } from '@widgets/request-overview'
 
-import { DemoControls, DemoProvider, NotificationCenter } from '@/features/demo'
+import { DemoControls, DemoProvider, NotificationCenter } from '@features/demo'
 
 const RequestPage = () => {
 	return (

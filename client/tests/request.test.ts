@@ -1,13 +1,9 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 
-import {
-	filterProducts,
-	money,
-	products,
-	summarize
-} from '../src/entities/request'
-import { useDesk } from '../src/features/demo/model/store'
+import { useDesk } from '@features/demo/model/store'
+
+import { filterProducts, money, products, summarize } from '@entities/request'
 
 const state = useDesk.getState
 
@@ -125,7 +121,7 @@ test('starting during playback does not reset the clock', () => {
 })
 
 test('the playback subscription emits milestones once and disconnects on cleanup', async () => {
-	const { connectScenario } = await import('../src/features/demo/lib/engine')
+	const { connectScenario } = await import('@features/demo/lib/engine')
 	const ids: string[] = []
 	const disconnect = connectScenario(id => ids.push(id))
 	try {

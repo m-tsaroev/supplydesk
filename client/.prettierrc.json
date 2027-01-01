@@ -8,10 +8,10 @@
 	"arrowParens": "avoid",
 	"importOrder": [
 		"<THIRD_PARTY_MODULES>",
-		"^@/?widgets/",
-		"^@/?features/",
-		"^@/?entities/",
-		"^@/?shared/",
+		"^@widgets/(?!.*\\.s?css$)",
+		"^@features/(?!.*\\.s?css$)",
+		"^@entities/(?!.*\\.s?css$)",
+		"^@shared/(?!.*\\.s?css$)",
 		"^\\.\\./(?!.*\\.s?css$)",
 		"^\\./(?!.*\\.s?css$)",
 		"\\.s?css$"

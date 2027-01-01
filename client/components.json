@@ -11,10 +11,10 @@
 		"prefix": ""
 	},
 	"aliases": {
-		"components": "@/shared",
-		"ui": "@/shared/ui",
-		"utils": "@/shared/lib/cn",
-		"lib": "@/shared/lib",
-		"hooks": "@/shared/hooks"
+		"components": "@shared",
+		"ui": "@shared/ui",
+		"utils": "@shared/lib/cn",
+		"lib": "@shared/lib",
+		"hooks": "@shared/hooks"
 	}
 }
