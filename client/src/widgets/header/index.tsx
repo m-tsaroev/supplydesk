@@ -10,7 +10,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
               fill="currentColor"
               d="M18 1 36 10 18 19 0 10zM0 14l18 9 18-9v7l-18 9L0 21z"
             />
-            <path fill="#8badff" d="m0 25 18 9 18-9-18 11z" />
+            <path fill="currentColor" d="m0 25 18 9 18-9-18 11z" />
           </svg>
           SupplyDesk
         </div>

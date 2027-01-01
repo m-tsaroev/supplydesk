@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="106" height="108" viewBox="0 0 106 108" fill="none">
-<g transform="rotate(12 53 54)"><rect x="29" y="12" width="62" height="84" rx="7" fill="#d9e6ff" stroke="#99b8ff"/></g>
-<g transform="rotate(-8 52 54)" stroke="#4576f5" stroke-width="1.7" stroke-linejoin="round"><path fill="white" d="M19 11h43l18 18v61q0 6-6 6H19q-6 0-6-6V17q0-6 6-6Z"/><path fill="#cbdbff" d="M62 11v13q0 5 5 5h13Z"/>
-<path stroke-width="3" stroke-linecap="round" d="M24 25h19m-19 7h12"/><path stroke="#b3cbff" stroke-width="3" stroke-linecap="round" d="M24 47h44M24 56h44M24 65h24M24 81h17"/></g>
-<circle cx="77" cy="79" r="22" fill="#285cec" stroke="#f4f7ff" stroke-width="3"/>
+<g transform="rotate(12 53 54)"><rect x="29" y="12" width="62" height="84" rx="7" fill="#e5e5e5" stroke="#a3a3a3"/></g>
+<g transform="rotate(-8 52 54)" stroke="#262626" stroke-width="1.7" stroke-linejoin="round"><path fill="white" d="M19 11h43l18 18v61q0 6-6 6H19q-6 0-6-6V17q0-6 6-6Z"/><path fill="#e5e5e5" d="M62 11v13q0 5 5 5h13Z"/>
+<path stroke-width="3" stroke-linecap="round" d="M24 25h19m-19 7h12"/><path stroke="#bdbdbd" stroke-width="3" stroke-linecap="round" d="M24 47h44M24 56h44M24 65h24M24 81h17"/></g>
+<circle cx="77" cy="79" r="22" fill="#171717" stroke="#ffffff" stroke-width="3"/>
 <path stroke="#fff" stroke-width="2.7" stroke-linecap="round" d="M73 89V69h7a6 6 0 1 1 0 12H70m0 4h10"/>
 </svg>

@@ -5,8 +5,8 @@
     top: 0;
     right: 0;
     border: 2px solid var(--card);
-    color: white;
-    background: var(--brand);
+    color: var(--primary-foreground);
+    background: var(--primary);
     border-radius: 50%;
     font-size: 11px;
     width: 20px;
@@ -85,7 +85,7 @@
     color: var(--primary);
     span:first-child {
       background: var(--primary);
-      color: white;
+      color: var(--primary-foreground);
     }
   }
   span:last-child:not(:first-child),
@@ -94,7 +94,7 @@
   }
 }
 .switch {
-  background: #b4b4bc;
+  background: var(--ring);
   padding: 3px;
   width: 34px;
   border-radius: 16px;
@@ -115,7 +115,7 @@
   }
 }
 .read {
-  color: var(--brand-foreground);
+  color: var(--secondary-foreground);
   font-weight: 500;
   font-size: 13px;
   padding-block: 7px;
@@ -127,7 +127,7 @@
   margin: 4px 0;
   svg {
     margin-top: 2px;
-    color: var(--brand-foreground);
+    color: var(--secondary-foreground);
     &:last-child {
       margin-left: auto;
       color: var(--muted-foreground);
@@ -147,12 +147,12 @@
     font-size: 12px;
   }
   &[data-unread="true"] {
-    background: var(--brand-soft);
+    background: var(--secondary);
     &[data-highlighted] {
-      background: #e2ebff;
+      background: var(--border);
     }
     small {
-      color: var(--brand-foreground);
+      color: var(--secondary-foreground);
     }
   }
 }
@@ -171,7 +171,7 @@
     font-variant-numeric: tabular-nums;
   }
   progress {
-    accent-color: var(--brand-foreground);
+    accent-color: var(--secondary-foreground);
     flex: 1;
     min-width: 76px;
     height: 10px;
