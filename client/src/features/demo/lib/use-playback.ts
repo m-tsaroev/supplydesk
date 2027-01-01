@@ -1,6 +1,6 @@
 import toast from 'react-hot-toast'
 
-import { useDesk } from './store'
+import { useDesk } from '../model/store'
 
 export const usePlayback = () => {
 	const running = useDesk(state => state.running)

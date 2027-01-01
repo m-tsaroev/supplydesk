@@ -3,9 +3,7 @@ import { Overview } from '@/widgets/request/overview'
 import { PayerDetails } from '@/widgets/request/payer'
 import { ProductTable } from '@/widgets/request/products'
 
-import { DemoControls } from '@/features/demo/demo-controls'
-import { DemoProvider } from '@/features/demo/demo-provider'
-import { NotificationCenter } from '@/features/demo/notification-center'
+import { DemoControls, DemoProvider, NotificationCenter } from '@/features/demo'
 
 const RequestPage = () => {
 	return (

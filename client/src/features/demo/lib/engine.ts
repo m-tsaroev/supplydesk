@@ -1,6 +1,6 @@
 import type { EventId } from '@/entities/request'
 
-import { useDesk } from './store'
+import { useDesk } from '../model/store'
 
 export function connectScenario(announce: (id: EventId) => void) {
 	let timer: ReturnType<typeof setInterval> | undefined

@@ -1,18 +1,18 @@
 'use client'
 
 import { MotionConfig } from 'framer-motion'
-import { type ReactNode, useEffect } from 'react'
+import { useEffect } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
 
 import { type EventId, events } from '@/entities/request'
 
-import { connectScenario } from './engine'
-import { eventIcons } from './event-icons'
-import { Playback } from './playback'
+import { eventIcons } from '../../config/event-icons'
+import { connectScenario } from '../../lib/engine'
+import { Playback } from '../playback/playback'
 
-import styles from './control.module.scss'
+import type { DemoProviderProps } from './demo-provider.types'
 
-type DemoProviderProps = { children: ReactNode }
+import styles from './demo-provider.module.scss'
 
 const announceEvent = (id: EventId) => {
 	const Icon = eventIcons[id]

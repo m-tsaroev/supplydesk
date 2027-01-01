@@ -2,10 +2,10 @@ import { Play, RotateCcw, Square, Timer } from 'lucide-react'
 
 import { Button } from '@/shared/ui/button'
 
-import { duration } from './model/scenario'
-import { usePlayback } from './use-playback'
+import { usePlayback } from '../../lib/use-playback'
+import { duration } from '../../model/scenario'
 
-import styles from './control.module.scss'
+import styles from './playback.module.scss'
 
 export const Playback = () => {
 	const { elapsed, running, togglePlayback, resetPlayback } = usePlayback()

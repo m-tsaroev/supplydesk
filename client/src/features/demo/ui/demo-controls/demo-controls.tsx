@@ -8,12 +8,13 @@ import { type Stage, available, stages } from '@/entities/request'
 
 import { Button } from '@/shared/ui/button'
 
-import { MenuPanel } from './menu-panel'
-import { duration } from './model/scenario'
-import { useDesk } from './store'
-import { usePlayback } from './use-playback'
+import { usePlayback } from '../../lib/use-playback'
+import { duration } from '../../model/scenario'
+import { useDesk } from '../../model/store'
+import { MenuPanel } from '../menu-panel/menu-panel'
 
-import styles from './control.module.scss'
+import panelStyles from '../menu-panel/menu-panel.module.scss'
+import styles from './demo-controls.module.scss'
 
 export const DemoControls = () => {
 	const { stage, select, count, paid, togglePaid } = useDesk()
@@ -41,7 +42,7 @@ export const DemoControls = () => {
 			</Menu.Trigger>
 
 			<MenuPanel label='Демонстрационный режим'>
-				<Menu.Label className={styles.heading}>Демонстрация</Menu.Label>
+				<Menu.Label className={panelStyles.heading}>Демонстрация</Menu.Label>
 				<Menu.Label className={styles.caption}>Этап обработки</Menu.Label>
 
 				<Menu.RadioGroup
@@ -76,7 +77,7 @@ export const DemoControls = () => {
 					<span className={styles.switch} />
 				</Menu.CheckboxItem>
 				{count !== available && (
-					<p className={styles.help}>Доступно после формирования счёта</p>
+					<p className={panelStyles.help}>Доступно после формирования счёта</p>
 				)}
 				<Menu.Item className={styles.item} onSelect={resetPlayback}>
 					<RotateCcw size={17} />

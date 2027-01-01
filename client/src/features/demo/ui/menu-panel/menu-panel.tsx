@@ -1,13 +1,9 @@
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
 
-import styles from './control.module.scss'
+import type { MenuPanelProps } from './menu-panel.types'
 
-type MenuPanelProps = {
-	children: ReactNode
-	label: string
-}
+import styles from './menu-panel.module.scss'
 
 export const MenuPanel = (props: MenuPanelProps) => {
 	const { children, label } = props

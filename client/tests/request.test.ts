@@ -7,7 +7,7 @@ import {
 	products,
 	summarize
 } from '../src/entities/request'
-import { useDesk } from '../src/features/demo/store'
+import { useDesk } from '../src/features/demo/model/store'
 
 const state = useDesk.getState
 
@@ -125,7 +125,7 @@ test('starting during playback does not reset the clock', () => {
 })
 
 test('the playback subscription emits milestones once and disconnects on cleanup', async () => {
-	const { connectScenario } = await import('../src/features/demo/engine')
+	const { connectScenario } = await import('../src/features/demo/lib/engine')
 	const ids: string[] = []
 	const disconnect = connectScenario(id => ids.push(id))
 	try {

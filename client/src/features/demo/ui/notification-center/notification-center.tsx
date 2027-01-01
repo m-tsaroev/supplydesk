@@ -5,11 +5,12 @@ import { Bell, CheckCheck } from 'lucide-react'
 
 import { Button } from '@/shared/ui/button'
 
-import { MenuPanel } from './menu-panel'
-import { NotificationItem } from './notification-item'
-import { useDesk } from './store'
+import { useDesk } from '../../model/store'
+import { MenuPanel } from '../menu-panel/menu-panel'
+import { NotificationItem } from '../notification-item/notification-item'
 
-import styles from './control.module.scss'
+import panelStyles from '../menu-panel/menu-panel.module.scss'
+import styles from './notification-center.module.scss'
 
 export const NotificationCenter = () => {
 	const notices = useDesk(state => state.notices)
@@ -38,9 +39,9 @@ export const NotificationCenter = () => {
 			</Menu.Trigger>
 
 			<MenuPanel label='Уведомления'>
-				<Menu.Label className={styles.heading}>Уведомления</Menu.Label>
+				<Menu.Label className={panelStyles.heading}>Уведомления</Menu.Label>
 				{notices.length === 0 && (
-					<p className={styles.help}>Уведомлений пока нет</p>
+					<p className={panelStyles.help}>Уведомлений пока нет</p>
 				)}
 				{notices.length > 0 && (
 					<Menu.Item

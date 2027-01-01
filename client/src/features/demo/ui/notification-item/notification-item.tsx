@@ -3,14 +3,12 @@ import { ArrowUpRight } from 'lucide-react'
 
 import { events } from '@/entities/request'
 
-import { eventIcons } from './event-icons'
-import { type Notice, useDesk } from './store'
+import { eventIcons } from '../../config/event-icons'
+import { useDesk } from '../../model/store'
 
-import styles from './control.module.scss'
+import type { NotificationItemProps } from './notification-item.types'
 
-type NotificationItemProps = {
-	notice: Notice
-}
+import styles from './notification-item.module.scss'
 
 export const NotificationItem = (props: NotificationItemProps) => {
 	const { notice } = props

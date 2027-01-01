@@ -1,0 +1,23 @@
+.menu {
+	color: var(--popover-foreground);
+	z-index: 10;
+	border-radius: var(--radius);
+	background: var(--popover);
+	border: 1px solid var(--border);
+	width: min(360px, calc(100vw - 24px));
+	padding: 6px;
+	box-shadow: var(--shadow-menu);
+	max-height: var(--radix-dropdown-menu-content-available-height);
+	overflow-y: auto;
+}
+.heading {
+	font-weight: 600;
+	font-size: 16px;
+	letter-spacing: -0.03em;
+	padding: 7px 10px;
+}
+.help {
+	padding: 7px 10px;
+	color: var(--muted-foreground);
+	font-size: 13px;
+}
