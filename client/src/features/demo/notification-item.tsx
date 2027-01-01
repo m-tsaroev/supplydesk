@@ -1,7 +1,7 @@
 import * as Menu from '@radix-ui/react-dropdown-menu'
 import { ArrowUpRight } from 'lucide-react'
 
-import { events } from '@/entities/request/model'
+import { events } from '@/entities/request'
 
 import { eventIcons } from './event-icons'
 import { type Notice, useDesk } from './store'

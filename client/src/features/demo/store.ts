@@ -1,13 +1,9 @@
 import { create } from 'zustand'
 
-import {
-	type EventId,
-	type Stage,
-	available,
-	duration,
-	history,
-	scenario
-} from '@/entities/request/model'
+import { type EventId, type Stage, available } from '@/entities/request'
+
+import { history } from './model/notifications'
+import { duration, scenario } from './model/scenario'
 
 export type Notice = { id: EventId; read: boolean; time: string }
 

@@ -6,7 +6,7 @@ import {
 	money,
 	products,
 	summarize
-} from '../src/entities/request/model'
+} from '../src/entities/request'
 import { useDesk } from '../src/features/demo/store'
 
 const state = useDesk.getState

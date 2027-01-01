@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 
-import { useDesk } from '@/features/demo/store'
+import { transition, useDesk } from '@/features/demo'
 
 import {
 	type Stage,
@@ -11,9 +11,8 @@ import {
 	products,
 	requestNumber,
 	stages,
-	summarize,
-	transition
-} from '@/entities/request/model'
+	summarize
+} from '@/entities/request'
 
 import { InvoiceCard } from './invoice-card'
 import { SummaryBar } from './summary-bar'

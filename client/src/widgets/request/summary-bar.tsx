@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ChartPie, PackageCheck, Wallet } from 'lucide-react'
 
-import { type Summary, money } from '@/entities/request/model'
+import { type Summary, money } from '@/entities/request'
 
 import styles from './overview.module.scss'
 

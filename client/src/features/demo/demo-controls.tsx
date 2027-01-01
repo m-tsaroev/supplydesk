@@ -4,16 +4,12 @@ import * as Menu from '@radix-ui/react-dropdown-menu'
 import { Check, Play, RotateCcw, Settings, Square } from 'lucide-react'
 import toast from 'react-hot-toast'
 
-import {
-	type Stage,
-	available,
-	duration,
-	stages
-} from '@/entities/request/model'
+import { type Stage, available, stages } from '@/entities/request'
 
 import { Button } from '@/shared/ui/button'
 
 import { MenuPanel } from './menu-panel'
+import { duration } from './model/scenario'
 import { useDesk } from './store'
 import { usePlayback } from './use-playback'
 

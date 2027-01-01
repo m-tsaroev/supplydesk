@@ -1,4 +1,4 @@
-import { payer } from '@/entities/request/model'
+import { payer } from '@/entities/request'
 
 import s from './header.module.scss'
 

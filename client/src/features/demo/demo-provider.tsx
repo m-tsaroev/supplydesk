@@ -4,7 +4,7 @@ import { MotionConfig } from 'framer-motion'
 import { type ReactNode, useEffect } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
 
-import { type EventId, events } from '@/entities/request/model'
+import { type EventId, events } from '@/entities/request'
 
 import { connectScenario } from './engine'
 import { eventIcons } from './event-icons'

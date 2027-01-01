@@ -1,13 +1,8 @@
 import { Download, FileClock, Info } from 'lucide-react'
 
-import { useDesk } from '@/features/demo/store'
+import { useDesk } from '@/features/demo'
 
-import {
-	type Summary,
-	available,
-	invoice,
-	money
-} from '@/entities/request/model'
+import { type Summary, available, invoice, money } from '@/entities/request'
 
 import { Button } from '@/shared/ui/button'
 

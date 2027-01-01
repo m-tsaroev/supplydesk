@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 
-import { type Stage, durations, stages } from '@/entities/request/model'
+import { type Stage, durations, stages } from '@/entities/request'
 
 import styles from './overview.module.scss'
 

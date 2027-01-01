@@ -1,4 +1,4 @@
-import type { EventId } from '@/entities/request/model'
+import type { EventId } from '@/entities/request'
 
 import { useDesk } from './store'
 

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { CircleCheck, Clock3, Truck } from 'lucide-react'
 
-import { type Product, money } from '@/entities/request/model'
+import { type Product, money } from '@/entities/request'
 
 import { columns } from './columns'
 

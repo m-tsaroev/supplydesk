@@ -3,7 +3,7 @@
 import { SearchX } from 'lucide-react'
 import { useState } from 'react'
 
-import { useDesk } from '@/features/demo/store'
+import { useDesk } from '@/features/demo'
 
 import {
 	type Filter,
@@ -11,7 +11,7 @@ import {
 	money,
 	products,
 	summarize
-} from '@/entities/request/model'
+} from '@/entities/request'
 
 import { columns } from './columns'
 import { ProductRow } from './product-row'
