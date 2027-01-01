@@ -1,0 +1,126 @@
+.heading,
+.heading span,
+.invoice > small {
+	display: flex;
+	align-items: center;
+}
+
+.invoice {
+	display: flex;
+	flex-direction: column;
+}
+
+.heading {
+	justify-content: space-between;
+	gap: 8px;
+	span {
+		color: var(--muted-foreground);
+		font-size: 13px;
+		gap: 6px;
+	}
+}
+
+.invoice {
+	padding: var(--pad);
+	position: relative;
+	.heading span {
+		padding: 2px 8px;
+		border: 1px solid var(--border);
+		font-weight: 500;
+		color: var(--foreground);
+		background: var(--card);
+		border-radius: 30px;
+		font-size: 12px;
+		&[data-paid='true'] {
+			color: var(--secondary-foreground);
+			border-color: var(--secondary);
+			background: var(--secondary);
+		}
+	}
+	> small {
+		margin-top: 13px;
+		justify-content: center;
+		gap: 6px;
+		font-size: 12px;
+		color: var(--muted-foreground);
+	}
+}
+
+.paper {
+	background: url(/invoice.svg) no-repeat center right / 98px auto;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 20px 82px 20px 0;
+	min-height: 132px;
+	color: var(--muted-foreground);
+	font-size: 14px;
+	strong {
+		color: var(--foreground);
+		font-size: clamp(25px, 2vw, 30px);
+		font-weight: 650;
+		letter-spacing: -0.04em;
+		margin: 4px 0 1px;
+	}
+	small {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.invoice {
+		display: grid;
+		grid-template-columns: 1fr minmax(240px, 35%);
+		align-items: center;
+		column-gap: 30px;
+		.heading {
+			grid-area: 1/1;
+			justify-content: start;
+			gap: 15px;
+		}
+		> small {
+			grid-area: 2/2;
+			margin: 0;
+		}
+		.paper {
+			grid-area: 2/1;
+			padding: 8px 0 0;
+			min-height: 0;
+			background: none;
+			display: block;
+			strong {
+				font-size: 21px;
+				margin-right: 10px;
+			}
+		}
+		a,
+		button {
+			grid-area: 1/2;
+		}
+	}
+}
+
+@media (max-width: 760px) {
+	.invoice {
+		column-gap: 12px;
+	}
+}
+
+@media (max-width: 680px) {
+	.invoice {
+		display: flex;
+		align-items: stretch;
+		.paper {
+			background: url(/invoice.svg) no-repeat center right / 80px auto;
+			display: flex;
+			padding: 14px 80px 14px 0;
+			strong {
+				font-size: 24px;
+			}
+		}
+		> small {
+			margin-top: 10px;
+		}
+	}
+}

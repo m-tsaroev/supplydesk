@@ -1,29 +1,129 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
 :root {
-  color-scheme: light;
-  --background: #f5f7fa;
-  --foreground: #182332;
+	color-scheme: light;
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: var(--background);
+	--card-foreground: var(--foreground);
+	--popover: var(--background);
+	--popover-foreground: var(--foreground);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: var(--primary);
+	--muted: var(--secondary);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: var(--secondary);
+	--accent-foreground: var(--primary);
+	--border: oklch(0.922 0 0);
+	--input: var(--border);
+	--ring: oklch(0.708 0 0);
+	--radius: 0.625rem;
+	--shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);
+	--shadow: 0 1px 3px rgb(0 0 0 / 7%), 0 1px 2px -1px rgb(0 0 0 / 6%);
+	--shadow-menu: 0 4px 6px -1px rgb(0 0 0 / 9%), 0 2px 4px -2px rgb(0 0 0 / 8%);
+	--gutter: clamp(16px, 4vw, 64px);
+	--pad: clamp(18px, 1.8vw, 24px);
+	--gap: 20px;
+	--body: 14px;
+	--small: 13px;
 }
-
-* {
-  box-sizing: border-box;
+@theme inline {
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 }
-html,
 body {
-  margin: 0;
-  min-height: 100%;
+	background: var(--background);
+	color: var(--foreground);
+	font:
+		var(--body)/1.5 'Inter Variable',
+		Arial,
+		sans-serif;
+	letter-spacing: -0.012em;
 }
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
+button:not(:disabled),
+[role='menuitem']:not([data-disabled]) {
+	cursor: pointer;
 }
-a {
-  color: inherit;
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 3px;
 }
-button,
-input,
-select,
-textarea {
-  font: inherit;
+h1,
+h2,
+h3 {
+	font-weight: 600;
+	letter-spacing: -0.035em;
+	line-height: 1.28;
+}
+h1 {
+	font-size: clamp(26px, 2.3vw, 32px);
+}
+h2 {
+	font-size: 18px;
+}
+svg.lucide {
+	stroke-width: 1.85;
+	flex: none;
+}
+.shell {
+	width: min(calc(100% - var(--gutter) * 2), 1280px);
+	margin-inline: auto;
+}
+.panel {
+	background: var(--card);
+	border: 1px solid var(--border);
+	color: var(--card-foreground);
+	border-radius: calc(var(--radius) + 3px);
+	box-shadow: var(--shadow);
+	min-width: 0;
+}
+section,
+aside {
+	scroll-margin: 20px;
+}
+@media (max-width: 680px) {
+	:root {
+		--gap: 14px;
+		--radius: 0.55rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::after,
+	*::before {
+		transition-duration: 0s !important;
+		animation-duration: 0s !important;
+	}
+}
+main.shell {
+	padding-block: 32px 60px;
+	display: grid;
+	gap: var(--gap);
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 680px) {
+	main.shell {
+		padding-block: 22px 40px;
+	}
 }

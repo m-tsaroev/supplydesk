@@ -2,8 +2,7 @@ name: supplydesk
 
 services:
   client:
-    build:
-      context: ./client
+    image: ${CLIENT_IMAGE:?Set CLIENT_IMAGE to a published GHCR SHA image}
     restart: unless-stopped
     environment:
       NODE_ENV: production

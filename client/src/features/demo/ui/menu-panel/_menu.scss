@@ -1,0 +1,18 @@
+@mixin row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+@mixin item {
+	@include row;
+	padding: 9px 10px;
+	border-radius: calc(var(--radius) - 4px);
+	outline: none;
+	&[data-highlighted] {
+		background: var(--accent);
+		color: var(--accent-foreground);
+	}
+	&[data-disabled] {
+		opacity: 0.55;
+	}
+}

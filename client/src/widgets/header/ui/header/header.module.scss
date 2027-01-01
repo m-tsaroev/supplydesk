@@ -1,0 +1,91 @@
+.header {
+	background: var(--card);
+	border-bottom: 1px solid var(--border);
+}
+.row,
+.brand,
+.company,
+.actions {
+	display: flex;
+	align-items: center;
+}
+.row {
+	height: 68px;
+}
+.brand {
+	font-size: 22px;
+	font-weight: 700;
+	letter-spacing: -0.05em;
+	gap: 8px;
+	svg {
+		color: var(--primary);
+	}
+}
+.label,
+.company {
+	border-left: 1px solid var(--border);
+	padding-left: 22px;
+	margin-left: 22px;
+}
+.label {
+	color: var(--muted-foreground);
+	font-weight: 500;
+	line-height: 24px;
+}
+.actions {
+	margin-left: auto;
+	button svg {
+		width: 19px;
+		height: 19px;
+	}
+	gap: 8px;
+}
+.company {
+	gap: 11px;
+	strong {
+		font-weight: 500;
+	}
+	span {
+		background: var(--muted);
+		color: var(--foreground);
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		width: 36px;
+		height: 36px;
+		font-weight: 650;
+		font-size: 13px;
+	}
+}
+@media (max-width: 900px) {
+	.label {
+		display: none;
+	}
+}
+@media (max-width: 640px) {
+	.company strong {
+		display: none;
+	}
+	.brand {
+		font-size: 19px;
+		gap: 6px;
+		svg {
+			width: 28px;
+		}
+	}
+	.company {
+		margin-left: 8px;
+		padding-left: 12px;
+	}
+	.row {
+		height: 64px;
+	}
+	.actions {
+		gap: 3px;
+	}
+}
+@media (max-width: 360px) {
+	.company {
+		display: none;
+	}
+}
