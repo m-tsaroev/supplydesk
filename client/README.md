@@ -1,4 +1,14 @@
 # SupplyDesk client
 
-Next.js App Router, React, TypeScript, CSS Modules и Framer Motion.
-Инструкции запуска и Docker находятся в [корневом README](../README.md).
+Локальный запуск под Node.js 22:
+
+```sh
+npm ci
+npm run dev
+```
+
+[Кабинет покупателя](http://localhost:3000/) откроется на учебной заявке.
+Шестерёнка в шапке управляет сценарием и оплатой.
+
+Запуск тестов — `npm test`. Стек, сценарии, команды сборки и публикации
+описаны в [корневом README](../README.md).
