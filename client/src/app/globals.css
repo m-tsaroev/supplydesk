@@ -1,29 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
 :root {
-  color-scheme: light;
-  --background: #f5f7fa;
-  --foreground: #182332;
+  --background: #f5f7fb;
+  --foreground: #162239;
+  --primary: #285cec;
+  --muted: #eff4ff;
+  --muted-foreground: #607089;
+  --border: #e1e6ef;
+  --surface: #fff;
+  --green: #068359;
+  --amber: #a96308;
+  --radius: 16px;
+  --shadow: 0 2px 4px #192d5605;
+  --gutter: clamp(16px, 4vw, 64px);
+  --pad: clamp(18px, 2vw, 30px);
+  --gap: 20px;
+  --body: 14px;
+  --small: 13px;
 }
-
-* {
-  box-sizing: border-box;
-}
-html,
-body {
-  margin: 0;
-  min-height: 100%;
+@theme inline {
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
 }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font:
+    var(--body)/1.5 "Inter Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.012em;
 }
-a {
-  color: inherit;
+button:not(:disabled),
+[role="menuitem"]:not([data-disabled]) {
+  cursor: pointer;
 }
-button,
-input,
-select,
-textarea {
-  font: inherit;
+:focus-visible {
+  outline: 3px solid #295dea;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.28;
+}
+h1 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+h2 {
+  font-size: 20px;
+}
+svg.lucide {
+  stroke-width: 1.85;
+  flex: none;
+}
+.shell {
+  width: min(calc(100% - var(--gutter) * 2), 1280px);
+  margin-inline: auto;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+section,
+aside {
+  scroll-margin: 20px;
+}
+@media (max-width: 680px) {
+  :root {
+    --gap: 14px;
+    --radius: 13px;
+  }
+  h2 {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+main.shell {
+  padding-block: 34px 60px;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 680px) {
+  main.shell {
+    padding-block: 22px 40px;
+  }
 }
