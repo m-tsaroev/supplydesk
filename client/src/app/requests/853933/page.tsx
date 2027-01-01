@@ -1,7 +1,7 @@
 import { Header } from '@/widgets/header'
-import { Overview } from '@/widgets/request/overview'
-import { PayerDetails } from '@/widgets/request/payer'
-import { ProductTable } from '@/widgets/request/products'
+import { PayerDetails } from '@/widgets/payer-details'
+import { ProductTable } from '@/widgets/product-table'
+import { Overview } from '@/widgets/request-overview'
 
 import { DemoControls, DemoProvider, NotificationCenter } from '@/features/demo'
 

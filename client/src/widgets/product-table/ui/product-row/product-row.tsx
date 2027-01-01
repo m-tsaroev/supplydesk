@@ -1,21 +1,20 @@
 import { motion } from 'framer-motion'
 import { CircleCheck, Clock3, Truck } from 'lucide-react'
 
-import { type Product, money } from '@/entities/request'
+import { money } from '@/entities/request'
 
-import { columns } from './columns'
+import { columns } from '../../config/columns'
+import { splitShippingEta } from '../../lib/shipping-eta'
 
-import styles from './products.module.scss'
+import type { ProductRowProps } from './product-row.types'
 
-type ProductRowProps = {
-	item: Product
-}
+import styles from './product-row.module.scss'
 
 export const ProductRow = (props: ProductRowProps) => {
 	const { item } = props
 
 	const matched = item.status === 'matched'
-	const eta = item.shippingEta?.replace(/(\d)-(\d)/, '$1–$2').split(' после ')
+	const eta = splitShippingEta(item.shippingEta)
 
 	return (
 		<tr>

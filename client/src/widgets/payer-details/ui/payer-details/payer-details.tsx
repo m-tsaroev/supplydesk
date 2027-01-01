@@ -2,15 +2,9 @@ import { Building2 } from 'lucide-react'
 
 import { payer } from '@/entities/request'
 
-import styles from './payer.module.scss'
+import { details } from '../../config/details'
 
-const details = {
-	Организация: payer.name,
-	ИНН: payer.inn,
-	КПП: payer.kpp,
-	Адрес: payer.address,
-	'Электронная почта': payer.email
-}
+import styles from './payer-details.module.scss'
 
 export const PayerDetails = () => {
 	return (

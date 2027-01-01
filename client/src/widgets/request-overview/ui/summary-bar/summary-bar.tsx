@@ -1,13 +1,11 @@
 import { motion } from 'framer-motion'
 import { ChartPie, PackageCheck, Wallet } from 'lucide-react'
 
-import { type Summary, money } from '@/entities/request'
+import { money } from '@/entities/request'
 
-import styles from './overview.module.scss'
+import type { SummaryBarProps } from './summary-bar.types'
 
-type SummaryBarProps = {
-	summary: Summary
-}
+import styles from './summary-bar.module.scss'
 
 export const SummaryBar = (props: SummaryBarProps) => {
 	const { summary } = props

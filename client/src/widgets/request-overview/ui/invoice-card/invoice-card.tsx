@@ -2,15 +2,13 @@ import { Download, FileClock, Info } from 'lucide-react'
 
 import { useDesk } from '@/features/demo'
 
-import { type Summary, available, invoice, money } from '@/entities/request'
+import { available, invoice, money } from '@/entities/request'
 
 import { Button } from '@/shared/ui/button'
 
-import styles from './overview.module.scss'
+import type { InvoiceCardProps } from './invoice-card.types'
 
-type InvoiceCardProps = {
-	summary: Summary
-}
+import styles from './invoice-card.module.scss'
 
 export const InvoiceCard = (props: InvoiceCardProps) => {
 	const { summary } = props

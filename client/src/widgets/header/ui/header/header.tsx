@@ -1,18 +1,16 @@
 import { payer } from '@/entities/request'
 
-import s from './header.module.scss'
+import type { HeaderProps } from './header.types'
 
-type HeaderProps = {
-	children?: React.ReactNode
-}
+import styles from './header.module.scss'
 
 export const Header = (props: HeaderProps) => {
 	const { children } = props
 
 	return (
-		<header className={s.header}>
-			<div className={'shell ' + s.row}>
-				<div className={s.brand}>
+		<header className={styles.header}>
+			<div className={'shell ' + styles.row}>
+				<div className={styles.brand}>
 					<svg width='35' height='36' viewBox='0 0 36 36' aria-hidden='true'>
 						<path
 							fill='currentColor'
@@ -22,10 +20,10 @@ export const Header = (props: HeaderProps) => {
 					</svg>
 					SupplyDesk
 				</div>
-				<span className={s.label}>Кабинет покупателя</span>
+				<span className={styles.label}>Кабинет покупателя</span>
 
-				<div className={s.actions}>{children}</div>
-				<div className={s.company}>
+				<div className={styles.actions}>{children}</div>
+				<div className={styles.company}>
 					<span aria-hidden>УП</span>
 					<strong>{payer.name}</strong>
 				</div>

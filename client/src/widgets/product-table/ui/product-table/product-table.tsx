@@ -1,37 +1,18 @@
 'use client'
 
 import { SearchX } from 'lucide-react'
-import { useState } from 'react'
 
-import { useDesk } from '@/features/demo'
+import { type Filter, money } from '@/entities/request'
 
-import {
-	type Filter,
-	filterProducts,
-	money,
-	products,
-	summarize
-} from '@/entities/request'
+import { columns } from '../../config/columns'
+import { filters } from '../../config/filters'
+import { useProductTable } from '../../lib/use-product-table'
+import { ProductRow } from '../product-row/product-row'
 
-import { columns } from './columns'
-import { ProductRow } from './product-row'
-
-import styles from './products.module.scss'
-
-const filters = {
-	all: 'Все',
-	matched: 'Подобранные',
-	pending: 'Ожидают подбора'
-} as const
+import styles from './product-table.module.scss'
 
 export const ProductTable = () => {
-	const count = useDesk(state => state.count)
-
-	const [filter, setFilter] = useState<Filter>('all')
-
-	const items = products(count)
-	const visible = filterProducts(items, filter)
-	const { total } = summarize(items)
+	const { filter, setFilter, visible, counts, total } = useProductTable()
 
 	return (
 		<section id='products' className={'panel ' + styles.products}>
@@ -47,7 +28,7 @@ export const ProductTable = () => {
 							onClick={() => setFilter(id)}
 						>
 							{filters[id]}
-							<span>{filterProducts(items, id).length}</span>
+							<span>{counts[id]}</span>
 						</button>
 					))}
 				</div>
@@ -80,7 +61,7 @@ export const ProductTable = () => {
 
 			<div className={styles.total}>
 				Итого по подобранным позициям
-				<strong>{count ? money(total) : '—'}</strong>
+				<strong>{counts.matched ? money(total) : '—'}</strong>
 			</div>
 		</section>
 	)

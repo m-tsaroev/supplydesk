@@ -1,32 +1,14 @@
 import { motion } from 'framer-motion'
-import {
-	Check,
-	ClipboardCheck,
-	Clock3,
-	Handshake,
-	Info,
-	PackageSearch,
-	Truck
-} from 'lucide-react'
+import { Check, Clock3, Info } from 'lucide-react'
 import { useState } from 'react'
 
-import { type Stage, durations, stages } from '@/entities/request'
+import { durations, stages } from '@/entities/request'
 
-import styles from './overview.module.scss'
+import { explanations, icons } from '../../config/timeline'
 
-const icons = [ClipboardCheck, PackageSearch, Handshake, Truck]
+import type { TimelineProps } from './timeline.types'
 
-const explanations = [
-	'Заявка зарегистрирована. Проверяем наименования и количество товаров.',
-	'Сравниваем товары разных поставщиков, уточняем цены и сроки отгрузки.',
-	'Согласование касается только подобранных позиций. Остальные товары ждут подбора.',
-	'Передаём согласованные позиции поставщику и оформляем закупку. Сроки отгрузки указаны в таблице.'
-]
-
-type TimelineProps = {
-	stage: Stage
-	progress: number
-}
+import styles from './timeline.module.scss'
 
 export const Timeline = (props: TimelineProps) => {
 	const { stage, progress } = props

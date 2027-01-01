@@ -1,10 +1,6 @@
-import { Slot } from '@radix-ui/react-slot'
-import { type VariantProps, cva } from 'class-variance-authority'
-import * as React from 'react'
+import { cva } from 'class-variance-authority'
 
-import { cn } from '@/shared/lib/utils'
-
-const buttonVariants = cva(
+export const buttonVariants = cva(
 	"inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/60 [&_svg:not([class*='size-'])]:size-4 disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
 	{
 		variants: {
@@ -21,20 +17,3 @@ const buttonVariants = cva(
 		defaultVariants: { variant: 'default', size: 'default' }
 	}
 )
-
-type ButtonProps = React.ComponentProps<'button'> &
-	VariantProps<typeof buttonVariants> & { asChild?: boolean }
-
-export const Button = (props: ButtonProps) => {
-	const { className, variant, size, asChild = false, ...buttonProps } = props
-
-	const Comp = asChild ? Slot : 'button'
-
-	return (
-		<Comp
-			data-slot='button'
-			className={cn(buttonVariants({ variant, size, className }))}
-			{...buttonProps}
-		/>
-	)
-}
