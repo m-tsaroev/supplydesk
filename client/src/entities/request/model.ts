@@ -59,12 +59,25 @@ export const stages = [
 export type Stage = 0 | 1 | 2 | 3;
 export const durations = ["до 3 часов", "1–2 рабочих дня", "до 1 рабочего дня"];
 export const duration = 25;
-const boundaries = [0, 3, 15, 21, 25];
+const boundaries = [0, 3, 15, 21, duration];
 export function scenario(seconds: number) {
   const stage: Stage =
-    seconds < 3 ? 0 : seconds < 15 ? 1 : seconds < 21 ? 2 : 3;
+    seconds < boundaries[1]
+      ? 0
+      : seconds < boundaries[2]
+        ? 1
+        : seconds < boundaries[3]
+          ? 2
+          : 3;
   const count = Math.floor(
-    available * Math.min(1, Math.max(0, (seconds - 3) / 11)),
+    available *
+      Math.min(
+        1,
+        Math.max(
+          0,
+          (seconds - boundaries[1]) / (boundaries[2] - boundaries[1] - 1),
+        ),
+      ),
   );
   return { stage, count };
 }

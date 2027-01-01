@@ -45,7 +45,10 @@ function update(
     hour: "2-digit",
     minute: "2-digit",
   });
-  next.notices = history(next.stage, next.count, next.paid).map(
+  const active = history(next.stage, next.count, next.paid);
+  const added = active.filter((id) => !previous.some((n) => n.id === id));
+  const kept = previous.filter((n) => active.includes(n.id)).map((n) => n.id);
+  next.notices = [...added, ...kept].map(
     (id) => previous.find((n) => n.id === id) ?? { id, time, read: false },
   );
   return next;
@@ -64,11 +67,13 @@ export const useDesk = create<State & Actions>((set) => ({
   reset: () => set(original),
   start: () =>
     set((s) =>
-      update(
-        s,
-        { ...scenario(0), running: true, elapsed: 0, paid: false },
-        true,
-      ),
+      s.running
+        ? s
+        : update(
+            s,
+            { ...scenario(0), running: true, elapsed: 0, paid: false },
+            true,
+          ),
     ),
   stop: () => set({ running: false }),
   tick: (elapsed) =>

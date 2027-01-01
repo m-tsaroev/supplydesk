@@ -87,3 +87,44 @@ test("stop, restart, manual override and reset", () => {
   assert.equal(state().elapsed, null);
   assert.equal(state().count, 9);
 });
+test("notifications stay read, new events lead the list and payment can be reversed", () => {
+  state().read("invoice");
+  state().select(2);
+  assert.ok(state().notices.find((n) => n.id === "invoice")?.read);
+  state().togglePaid();
+  assert.equal(state().notices[0].id, "paid");
+  state().read();
+  assert.ok(state().notices.every((n) => n.read));
+  state().togglePaid();
+  assert.equal(
+    state().notices.some((n) => n.id === "paid"),
+    false,
+  );
+  assert.equal(state().stage, 2);
+});
+test("starting during playback does not reset the clock", () => {
+  state().start();
+  state().tick(8);
+  state().start();
+  assert.equal(state().elapsed, 8);
+});
+
+test("the playback subscription emits milestones once and disconnects on cleanup", async () => {
+  const { connectScenario } = await import("../src/features/demo/engine");
+  const ids: string[] = [];
+  const disconnect = connectScenario((id) => ids.push(id));
+  try {
+    state().start();
+    for (let sec = 1; sec <= 15; sec++) state().tick(sec);
+    assert.equal(ids.length, 5);
+    assert.equal(new Set(ids).size, 5);
+    state().stop();
+    state().start();
+    assert.equal(ids.length, 6);
+  } finally {
+    disconnect();
+  }
+  assert.equal(state().running, false);
+  state().tick(22);
+  assert.equal(state().elapsed, 0);
+});

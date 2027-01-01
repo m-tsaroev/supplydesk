@@ -414,3 +414,37 @@
     }
   }
 }
+
+.step {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+  &:hover strong {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 18px;
+  color: #425574;
+  svg {
+    margin-top: 2px;
+  }
+}
+@media (max-width: 680px) {
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+  }
+  .timeline .heading span {
+    max-width: 48%;
+    text-align: right;
+  }
+}

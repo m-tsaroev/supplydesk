@@ -143,7 +143,7 @@
   gap: 6px;
   line-height: 1.35;
   font-weight: 550;
-  white-space: nowrap;
+  overflow-wrap: normal;
   &[data-matched="true"] {
     background: #e6f8ef;
     color: #05734f;
@@ -234,6 +234,7 @@
       grid-column: 1;
       padding: 0;
       white-space: nowrap;
+      min-width: 46px;
       line-height: 26px;
       &:before {
         content: "№ ";
@@ -296,8 +297,10 @@
     justify-content: space-between;
     gap: 0;
     button {
+      justify-content: center;
+      flex: auto;
       font-size: 12px;
-      gap: 4px;
+      gap: 5px;
       padding: 8px 5px;
       span {
         font-size: 11px;

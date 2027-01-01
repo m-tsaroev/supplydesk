@@ -13,6 +13,7 @@ import {
   Download,
   FileClock,
 } from "lucide-react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useDesk } from "@/features/demo/store";
 import {
@@ -31,13 +32,20 @@ import { Button } from "@/shared/ui/button";
 import s from "./overview.module.scss";
 const icons = [ClipboardCheck, PackageSearch, Handshake, Truck];
 function Timeline({ stage, progress }: { stage: Stage; progress: number }) {
+  const [detail, setDetail] = useState<number | null>(null);
+  const explanations = [
+    "Заявка зарегистрирована. Проверяем наименования и количество товаров.",
+    "Сравниваем товары разных поставщиков, уточняем цены и сроки отгрузки.",
+    "Согласование касается только подобранных позиций. Остальные товары ждут подбора.",
+    "Передаём согласованные позиции поставщику и оформляем закупку. Сроки отгрузки указаны в таблице.",
+  ];
   return (
     <section className={s.timeline} aria-label="Ход обработки">
       <div className={s.heading}>
         <h2>Ход обработки</h2>
         <span>
           <Clock3 size={15} />
-          Сроки ориентировочные
+          Сроки для примера
         </span>
       </div>
       <ol>
@@ -49,10 +57,17 @@ function Timeline({ stage, progress }: { stage: Stage; progress: number }) {
               aria-current={stage === i ? "step" : undefined}
               data-state={i < stage ? "done" : stage === i ? "active" : "next"}
             >
-              <span className={s.point}>
-                <Icon size={22} strokeWidth={2} />
-              </span>
-              <strong>{label}</strong>
+              <button
+                type="button"
+                className={s.step}
+                aria-expanded={detail === i}
+                onClick={() => setDetail(detail === i ? null : i)}
+              >
+                <span className={s.point}>
+                  <Icon size={22} strokeWidth={2} />
+                </span>
+                <strong>{label}</strong>
+              </button>
               {i < 3 && (
                 <div className={s.link}>
                   <span>{durations[i]}</span>
@@ -71,6 +86,22 @@ function Timeline({ stage, progress }: { stage: Stage; progress: number }) {
           );
         })}
       </ol>
+      {detail !== null && (
+        <div className={s.detail} role="status">
+          <Info size={16} />
+          <div>
+            <b>
+              {detail < stage
+                ? "Этап пройден"
+                : detail === stage
+                  ? "Текущий этап"
+                  : "Предстоящий этап"}
+              .{" "}
+            </b>
+            {explanations[detail]}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
