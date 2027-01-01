@@ -4,15 +4,19 @@ import { useDesk } from './store'
 
 export function connectScenario(announce: (id: EventId) => void) {
 	let timer: ReturnType<typeof setInterval> | undefined
+
 	const cancel = () => {
 		clearInterval(timer)
 		timer = undefined
 	}
+
 	const unsubscribe = useDesk.subscribe((next, previous) => {
 		if (!next.running) cancel()
+
 		if (next.running && next.elapsed === 0 && !previous.running) {
 			cancel()
 			const started = performance.now()
+
 			timer = setInterval(
 				() =>
 					useDesk
@@ -20,6 +24,7 @@ export function connectScenario(announce: (id: EventId) => void) {
 						.tick(Math.floor((performance.now() - started) / 1000)),
 				250
 			)
+
 			announce('received')
 		} else if (
 			previous.running &&
@@ -31,6 +36,7 @@ export function connectScenario(announce: (id: EventId) => void) {
 			}
 		}
 	})
+
 	return () => {
 		unsubscribe()
 		cancel()
